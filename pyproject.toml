@@ -1,0 +1,20 @@
+[project]
+name = "ufc-artificial-intelligence"
+version = "0.1.0"
+description = "Sistema Inteligente de Triagem em Pronto-Socorro (Rede Bayesiana + A*)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pgmpy>=1.0",
+    "numpy>=1.26",
+    "networkx>=3.0",
+    "matplotlib>=3.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
