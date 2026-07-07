@@ -6,12 +6,7 @@ O enunciado propõe dois modelos para o risco de um paciente que espera:
     linear      : risco(p, t) = P_alta(p) * t
     exponencial : risco(p, t) = P_alta(p) * e^(t/tau)
 
-No notebook original, a escolha do modelo era feita por uma string
-`risk_model="linear"` testada com `if` espalhados em três lugares diferentes
-(custo de ação, custo total de uma ordem e heurística). Aqui isso vira uma
-hierarquia de classes: cada modelo sabe calcular (a) o risco instantâneo de um
-paciente e (b) o custo de uma ação de atendimento. As estratégias de
-ordenação (`strategies.py`) e a busca A* recebem um objeto `RiskModel` e não
+As estratégias de ordenação (`strategies.py`) e a busca A* recebem um objeto `RiskModel` e não
 precisam mais saber qual fórmula está em uso — acrescentar um terceiro modelo
 é criar uma nova subclasse, sem tocar no resto do código.
 """

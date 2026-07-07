@@ -27,10 +27,6 @@ A saída é comparada com duas estratégias de referência — **FIFO** (ordem d
 │   ├── experiments.py          ← comparação entre estratégias (cálculo puro)
 │   ├── reporting.py            ← impressão e gráfico dos resultados (I/O)
 │   └── main.py                 ← ponto de entrada (orquestra tudo)
-├── tests/
-│   ├── conftest.py             ← fixtures (rede, pool, ótimo por força bruta)
-│   ├── test_bayesian.py        ← testes do Módulo 1
-│   └── test_astar.py           ← testes do Módulo 2 (inclui comparação vs. força bruta)
 ├── docs/                       ← enunciado do trabalho (PDF)
 ├── notebooks/
 │   ├── Trabalho_Final_IA.ipynb              ← versão original monolítica (fonte)
@@ -128,43 +124,3 @@ O `main` monta a rede, gera a base, e imprime a comparação FIFO × Gulosa × A
 pequeno (7 pacientes), médio (25 pacientes) e no cenário pequeno com risco exponencial.
 Para gerar o gráfico comparativo, descomente a chamada a `plot_comparison` em `src/main.py`.
 
----
-
-## Testes
-
-```bash
-uv run python -m pytest tests/ -v        # com uv
-# ou, com o venv do pip ativo:
-pytest tests/ -v
-```
-
-Cobrem:
-
-- **Rede bayesiana:** estrutura válida, CPTs normalizadas, reprodução do exemplo do enunciado,
-  suporte a evidência parcial, monotonicidade (quadro mais grave ⇒ maior `P(alta)`) e determinismo.
-- **A\*:** devolve permutação completa, custo consistente com a ordem, e **comparação com o ótimo
-  real por força bruta** (todas as `n!` ordens) para cenários pequenos.
-
----
-
-## Limitações conhecidas
-
-A heurística usada é a **definida no enunciado**: `h(n) = soma dos riscos atuais de todos os
-pacientes ainda na fila`. Essa heurística **não é admissível** no modelo de risco **linear** —
-ela conta o risco já acumulado, que não faz parte do custo *restante* — então o A\* **não tem
-garantia de otimalidade** nesse modelo. Verificamos por força bruta que:
-
-| Cenário | A\* | Ótimo (força bruta) |
-|---|---:|---:|
-| Pequeno n=7 (linear) | 94.57 | **94.52** |
-| n=5 (linear) | 69.70 | **69.44** |
-| n=3, seed=11 (linear) | 21.55 | **21.02** (aqui o A\* fica até acima da Gulosa) |
-| Pequeno n=7 (exponencial) | 276.15 | 276.15 ✓ |
-
-Esse comportamento está **documentado nos testes** (`test_astar.py`): a comparação linear com
-força bruta é marcada como `xfail` (falha esperada) e há um teste que fixa explicitamente o gap
-conhecido. No modelo exponencial, nos cenários testados, o A\* coincide com o ótimo.
-
-Para tornar o A\* comprovadamente ótimo bastaria usar uma heurística admissível — por exemplo
-`h(n) = 0` (busca de custo uniforme / Dijkstra) ou uma cota inferior par-a-par. Optou-se por
-manter a heurística do enunciado; a correção fica registrada aqui como trabalho futuro.

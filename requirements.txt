@@ -5,6 +5,3 @@ pgmpy>=1.0        # Rede Bayesiana: DiscreteBayesianNetwork, TabularCPD, Variabl
 numpy>=1.26       # geração vetorizada das CPTs
 networkx>=3.0     # dependência do pgmpy (estrutura do grafo)
 matplotlib>=3.8   # gráfico comparativo opcional (reporting.plot_comparison)
-
-# Testes
-pytest>=8.0

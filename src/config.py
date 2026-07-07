@@ -14,8 +14,8 @@ SEED = 42                 # semente da geração do pool de pacientes
 POOL_SIZE = 80            # tamanho da base simulada (seção 9: 50-100 pacientes)
 
 # Cenários de comparação (seção 5): (n_pacientes, semente_do_sorteio)
-CENARIO_PEQUENO = (7, 1)   # 5-8 pacientes
-CENARIO_MEDIO = (25, 2)    # 20-30 pacientes
+CENARIO_PEQUENO = (5, 1)   # 5-8 pacientes
+CENARIO_MEDIO = (20, 2)    # 20-30 pacientes
 
 # ---------------------------------------------------------------------------
 # Modelo de risco
