@@ -104,7 +104,7 @@ mas também funciona com `pip`.
 A partir da **raiz do repositório** (onde ficam `pyproject.toml` e `uv.lock`):
 
 ```bash
-uv sync --group dev        # instala dependências + pytest
+uv sync                    # instala as dependências
 uv run python -m src.main  # roda a simulação completa
 ```
 
@@ -121,6 +121,6 @@ python -m src.main
 > para que os imports relativos do pacote (`from .config import ...`) funcionem.
 
 O `main` monta a rede, gera a base, e imprime a comparação FIFO × Gulosa × A\* nos cenários
-pequeno (7 pacientes), médio (25 pacientes) e no cenário pequeno com risco exponencial.
+pequeno (5 pacientes), médio (20 pacientes) e no cenário pequeno com risco exponencial.
 Para gerar o gráfico comparativo, descomente a chamada a `plot_comparison` em `src/main.py`.
 

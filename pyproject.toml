@@ -10,8 +10,3 @@ dependencies = [
     "networkx>=3.0",
     "matplotlib>=3.8",
 ]
-
-[dependency-groups]
-dev = [
-    "pytest>=8.0",
-]
